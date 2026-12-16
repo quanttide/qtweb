@@ -20,6 +20,10 @@ jobs:
       - name: Upload index.html（no-cache）
         run: ossutil cp index.html oss://qtweb-site/index.html -f --meta=Cache-Control:no-cache
 
+      # 安全扫描器天天来要这份文件；有它就不吃 404（量潮 CDN 日志里 404 的九成是它）
+      - name: Upload security.txt
+        run: ossutil cp .well-known/security.txt oss://qtweb-site/.well-known/security.txt -f --meta=Cache-Control:public,max-age=86400
+
       - name: Refresh CDN
         run: |
           pip install aliyun-python-sdk-cdn

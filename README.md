@@ -7,6 +7,7 @@
 ```
 qtweb/
 ├── index.html                    # 社区门户首页
+├── .well-known/security.txt      # 安全联系文件（RFC 9116）
 ├── .github/workflows/deploy.yml  # release / 手动触发 → OSS qtweb-site → 刷 CDN quanttide.com
 ├── README.md / CHANGELOG.md / LICENSE
 ```
